@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Recipe Tracker</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="topbar">
+  <h1>🍲 Recipe Tracker</h1>
+  <div class="topbar-actions">
+    <input id="searchInput" type="search" placeholder="Search recipes, ingredients, tags…" />
+    <button id="addRecipeBtn" class="btn btn-primary">+ Add recipe</button>
+  </div>
+</header>
+
+<div id="tagBar" class="tag-bar"></div>
+
+<main id="recipeGrid" class="recipe-grid"></main>
+<p id="emptyState" class="empty-state hidden">No recipes yet. Add one from a link, pasted text, or by hand.</p>
+
+<!-- Add / Import modal -->
+<div id="addModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="modal-close" data-close-modal>&times;</button>
+    <h2>Add a recipe</h2>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="url">From a link</button>
+      <button class="tab-btn" data-tab="paste">Paste text</button>
+      <button class="tab-btn" data-tab="manual">Manual entry</button>
+    </div>
+
+    <div class="tab-panel" data-panel="url">
+      <p class="hint">Paste a recipe page URL. Most cooking sites embed structured data (schema.org/Recipe) that we can read directly — no copy/paste needed.</p>
+      <div class="row">
+        <input id="urlInput" type="url" placeholder="https://example.com/some-recipe" />
+        <button id="importUrlBtn" class="btn btn-primary">Fetch</button>
+      </div>
+      <p id="urlError" class="error hidden"></p>
+    </div>
+
+    <div class="tab-panel hidden" data-panel="paste">
+      <p class="hint">Paste recipe text you found in a past conversation, an email, or anywhere else. We'll do our best to split it into ingredients and steps — you can fix anything before saving.</p>
+      <textarea id="pasteInput" rows="10" placeholder="Paste recipe text here, e.g.&#10;&#10;Grandma's Pancakes&#10;Ingredients&#10;2 cups flour&#10;1 cup milk&#10;...&#10;Instructions&#10;1. Mix dry ingredients&#10;2. ..."></textarea>
+      <button id="importPasteBtn" class="btn btn-primary">Parse text</button>
+    </div>
+
+    <div class="tab-panel hidden" data-panel="manual">
+      <p class="hint">Start from a blank recipe and fill in the details yourself.</p>
+      <button id="startManualBtn" class="btn btn-primary">Start blank recipe</button>
+    </div>
+  </div>
+</div>
+
+<!-- Recipe editor (used for review-after-import, manual create, and edit) -->
+<div id="editModal" class="modal hidden">
+  <div class="modal-card modal-card-wide">
+    <button class="modal-close" data-close-editor>&times;</button>
+    <h2 id="editorHeading">Recipe details</h2>
+    <p id="editorNote" class="hint hidden"></p>
+    <form id="editorForm">
+      <label>Title
+        <input id="f-title" type="text" required />
+      </label>
+
+      <div class="grid-3">
+        <label>Servings
+          <input id="f-servings" type="text" placeholder="4 servings" />
+        </label>
+        <label>Prep time
+          <input id="f-prepTime" type="text" placeholder="20m" />
+        </label>
+        <label>Cook time
+          <input id="f-cookTime" type="text" placeholder="30m" />
+        </label>
+      </div>
+
+      <label>Source URL
+        <input id="f-sourceUrl" type="url" placeholder="https://…" />
+      </label>
+
+      <label>Tags (comma separated)
+        <input id="f-tags" type="text" placeholder="dinner, italian, vegetarian" />
+      </label>
+
+      <label>Description
+        <textarea id="f-description" rows="2"></textarea>
+      </label>
+
+      <label>Ingredients (one per line)
+        <textarea id="f-ingredients" rows="8" placeholder="2 cups flour&#10;1 tsp salt"></textarea>
+      </label>
+
+      <label>Instructions (one step per line)
+        <textarea id="f-instructions" rows="8" placeholder="Preheat oven to 200C&#10;Mix dry ingredients"></textarea>
+      </label>
+
+      <label>Notes
+        <textarea id="f-notes" rows="2"></textarea>
+      </label>
+
+      <div class="editor-actions">
+        <button type="button" id="deleteRecipeBtn" class="btn btn-danger hidden">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" data-close-editor>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save recipe</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Recipe view -->
+<div id="viewModal" class="modal hidden">
+  <div class="modal-card modal-card-wide">
+    <button class="modal-close" data-close-view>&times;</button>
+    <div id="viewContent"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
