@@ -1,0 +1,17 @@
+{
+  "name": "Histoires du soir",
+  "short_name": "Histoires",
+  "description": "Des histoires douces et hypnotiques pour aider les enfants à s'apaiser et bien dormir.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1b1740",
+  "theme_color": "#1b1740",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
